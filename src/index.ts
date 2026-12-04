@@ -121,6 +121,8 @@ export class HwpCspPlugin {
                 options.emptyAttrs = true;
             }
 
+            // Cheerio and dom-serializer may use different, structurally compatible domhandler versions.
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
             return serialize($._root.children, options);
         }
 
